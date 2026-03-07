@@ -21,14 +21,14 @@ public class CouponService {
     @Transactional
     public Coupon createCoupon(@NonNull final CreateCouponRequest request) {
         final CouponEntity couponEntity = new CouponEntity(
-                request.code(),
+                request.code().value(),
                 Instant.now(clock),
                 request.maxUsages(),
                 request.countryCode().value());
         try {
             return Coupon.fromEntity(couponRepository.save(couponEntity));
         } catch (DataIntegrityViolationException e) {
-            throw new CouponAlreadyExistsException(couponEntity.getCode());
+            throw new CouponAlreadyExistsException(request.code().value());
         }
     }
 
