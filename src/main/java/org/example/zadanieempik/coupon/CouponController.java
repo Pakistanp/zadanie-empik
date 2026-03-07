@@ -1,11 +1,9 @@
 package org.example.zadanieempik.coupon;
 
+import jakarta.validation.Valid;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/coupons")
@@ -15,14 +13,14 @@ public class CouponController {
     private final CouponService couponService;
 
     @PostMapping()
-    public Coupon createCoupon(@NonNull final CreateCouponRequest request) {
-        
+    public Coupon createCoupon(@Valid @RequestBody final CreateCouponRequest request) {
+        return couponService.createCoupon(request);
     }
 
-    @PatchMapping()
-    public Coupon activateCoupon(@NonNull final CouponCode code) {
-        couponService.activateCoupon(code);
-        return new Coupon();
-    }
+//    @PatchMapping()
+//    public Coupon activateCoupon(@NonNull final CouponCode code) {
+//        couponService.activateCoupon(code);
+//        return new Coupon();
+//    }
 
 }
