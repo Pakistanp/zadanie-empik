@@ -4,7 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 
 @Entity
-public class CouponE {
+public class CouponEntity {
 
     @Id
     private Long id;
