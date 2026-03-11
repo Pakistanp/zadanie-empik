@@ -80,7 +80,7 @@ class CouponServiceIT {
     @Test
     void shouldActivateCoupon() {
         // given
-        Coupon coupon = createSimpleCoupon();
+        createSimpleCoupon();
         ActivateCouponRequest request = new ActivateCouponRequest(
                 new CouponCode("talon2026"),
                 "user-1"
