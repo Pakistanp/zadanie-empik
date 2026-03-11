@@ -1,4 +1,4 @@
-package org.example.zadanieempik.coupon;
+package org.example.zadanieempik.api;
 
 import java.time.Instant;
 

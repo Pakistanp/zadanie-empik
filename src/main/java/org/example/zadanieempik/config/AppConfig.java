@@ -1,4 +1,4 @@
-package org.example.zadanieempik.coupon.config;
+package org.example.zadanieempik.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
