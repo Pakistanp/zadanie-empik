@@ -13,7 +13,7 @@ public interface CouponRepository extends JpaRepository<CouponEntity, Long> {
 
     Optional<CouponEntity> findByCode(String code);
 
-    @Modifying()
+    @Modifying(clearAutomatically = true)
     @Query("""
             update CouponEntity c
                set c.currentUsages = c.currentUsages + 1
